@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Linkchain Admin</title>
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="mesh-glow mesh-a"></div>
+<div class="mesh-glow mesh-b"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" width="32" height="32" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="orbitGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#B6A5FF"/>
+          <stop offset="1" stop-color="#F45FB0"/>
+        </linearGradient>
+      </defs>
+      <ellipse cx="24" cy="24" rx="20" ry="9" transform="rotate(-25 24 24)" stroke="url(#orbitGrad)" stroke-width="2"/>
+      <ellipse cx="24" cy="24" rx="20" ry="9" transform="rotate(25 24 24)" stroke="#5EE7D9" stroke-width="2" opacity="0.7"/>
+      <circle cx="24" cy="24" r="6" fill="url(#orbitGrad)"/>
+    </svg>
+    <span class="brand-name">Admin</span>
+  </div>
+  <button id="logoutBtn" class="btn-connect" hidden>Log out</button>
+</header>
+
+<main class="app">
+
+  <section class="panel" id="loginPanel">
+    <div class="panel-head">
+      <h2>Admin sign-in</h2>
+    </div>
+    <form id="loginForm">
+      <label class="field">
+        <span>Email</span>
+        <input type="email" id="adminEmail" required />
+      </label>
+      <label class="field">
+        <span>Password</span>
+        <input type="password" id="adminPassword" required />
+      </label>
+      <button type="submit" class="action-btn primary full">Sign in</button>
+      <p class="field-note" id="loginStatus"></p>
+    </form>
+  </section>
+
+  <section class="wallet-card" id="dashboard" hidden>
+    <div class="card-top">
+      <div class="cluster-badge"><span class="pulse-dot"></span>Live data</div>
+    </div>
+    <div class="balance-block">
+      <span class="balance-label">Total users</span>
+      <div class="balance-amount"><span id="statUsers">—</span></div>
+    </div>
+  </section>
+
+  <section class="history" id="usersSection" hidden>
+    <div class="history-head">
+      <h2>Users</h2>
+      <span class="history-sub">Tap a user to view activity</span>
+    </div>
+    <ul id="usersList" class="history-list"></ul>
+  </section>
+
+  <section class="panel" id="userDetailPanel" hidden>
+    <div class="panel-head">
+      <h2 id="userDetailTitle">User</h2>
+      <button class="close-btn" id="closeDetailBtn">✕</button>
+    </div>
+    <div class="field-note" id="userDetailBalance"></div>
+    <ul id="userDetailTx" class="history-list"></ul>
+  </section>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
